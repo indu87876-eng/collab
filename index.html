@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manga Artist Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f2f2f2;
+    }
+
+    header {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .artist-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      margin: 15px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .artist-card:hover {
+      transform: scale(1.03);
+    }
+
+    .artist-header {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background-color: #333;
+      color: white;
+    }
+
+    .artist-header img {
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      margin-right: 15px;
+    }
+
+    .artist-info h3 {
+      margin: 0;
+    }
+
+    .collections {
+      padding: 15px;
+      background-color: #fafafa;
+    }
+
+    .manga-title {
+      background-color: #e0e0e0;
+      padding: 8px;
+      border-radius: 5px;
+      margin: 5px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #1a1a1a;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Manga Artist Dashboard</h1>
+    <p>Explore artists and their manga collections</p>
+  </header>
+
+  <div class="dashboard" id="dashboard">
+    <!-- Artist cards will be inserted here dynamically -->
+  </div>
+
+  <footer>
+    &copy; 2025 MangaDB | Built with HTML, CSS & JS
+  </footer>
+
+  <script>
+    const artists = [
+      {
+        name: "Eiichiro Oda",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Eiichiro_Oda_2023.jpg/120px-Eiichiro_Oda_2023.jpg",
+        description: "Creator of One Piece, a legendary pirate adventure manga.",
+        mangas: ["One Piece", "Wanted!", "Romance Dawn"]
+      },
+      {
+        name: "Masashi Kishimoto",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Masashi_Kishimoto_2018.jpg/120px-Masashi_Kishimoto_2018.jpg",
+        description: "Famous for the Naruto series, filled with ninjas and action.",
+        mangas: ["Naruto", "Boruto (supervision)", "Karakuri"]
+      },
+      {
+        name: "Naoko Takeuchi",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Naoko_Takeuchi_%28cropped%29.jpg/120px-Naoko_Takeuchi_%28cropped%29.jpg",
+        description: "Known for the magical girl manga Sailor Moon.",
+        mangas: ["Sailor Moon", "Codename: Sailor V", "PQ Angels"]
+      },
+      {
+        name: "Kentaro Miura",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kentaro_Miura_2019.jpg/120px-Kentaro_Miura_2019.jpg",
+        description: "Dark fantasy master behind Berserk.",
+        mangas: ["Berserk", "Gigantomakhia", "Duranki"]
+      }
+    ];
+
+    const dashboard = document.getElementById('dashboard');
+
+    artists.forEach(artist => {
+      const card = document.createElement('div');
+      card.className = 'artist-card';
+
+      card.innerHTML = `
+        <div class="artist-header">
+          <img src="${artist.image}" alt="${artist.name}">
+          <div class="artist-info">
+            <h3>${artist.name}</h3>
+            <p>${artist.description}</p>
+          </div>
+        </div>
+        <div class="collections">
+          <h4>Collections:</h4>
+          ${artist.mangas.map(title => `<div class="manga-title">${title}</div>`).join('')}
+        </div>
+      `;
+
+      dashboard.appendChild(card);
+    });
+  </script>
+</body>
+</html>
