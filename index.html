@@ -1,150 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manga Artist Dashboard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Graphic Design Portfolio</title>
   <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: #f2f2f2;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
     }
 
     header {
       background-color: #1a1a1a;
-      color: white;
-      padding: 20px;
+      color: #fff;
+      padding: 40px 20px;
       text-align: center;
     }
 
-    .dashboard {
+    header h1 {
+      font-size: 2.5em;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    .profile {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .artist-card {
-      background-color: white;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      width: 300px;
-      margin: 15px;
-      overflow: hidden;
-      transition: transform 0.2s;
-    }
-
-    .artist-card:hover {
-      transform: scale(1.03);
-    }
-
-    .artist-header {
-      display: flex;
       align-items: center;
-      padding: 15px;
-      background-color: #333;
-      color: white;
+      justify-content: center;
+      background: #fff;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
-    .artist-header img {
+    .profile img {
       border-radius: 50%;
-      width: 60px;
-      height: 60px;
-      margin-right: 15px;
+      width: 150px;
+      height: 150px;
+      margin: 20px;
     }
 
-    .artist-info h3 {
-      margin: 0;
+    .profile-info {
+      max-width: 500px;
+      margin: 20px;
     }
 
-    .collections {
+    .profile-info h2 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .gallery {
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
       padding: 15px;
-      background-color: #fafafa;
     }
 
-    .manga-title {
-      background-color: #e0e0e0;
-      padding: 8px;
-      border-radius: 5px;
-      margin: 5px 0;
+    .card-body h3 {
+      margin-bottom: 5px;
+      font-size: 1.1em;
+    }
+
+    .card-body p {
+      font-size: 0.95em;
+      color: #666;
     }
 
     footer {
-      text-align: center;
-      padding: 15px;
       background-color: #1a1a1a;
       color: white;
-      margin-top: 30px;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Manga Artist Dashboard</h1>
-    <p>Explore artists and their manga collections</p>
+    <h1>Jane Doe</h1>
+    <p>Graphic Designer | Visual Storyteller | Brand Creator</p>
   </header>
 
-  <div class="dashboard" id="dashboard">
-    <!-- Artist cards will be inserted here dynamically -->
-  </div>
+  <section class="profile">
+    <img src="https://i.imgur.com/QX6JvYb.png" alt="Profile Photo" />
+    <div class="profile-info">
+      <h2>About Me</h2>
+      <p>I'm a passionate graphic designer with over 7 years of experience crafting stunning visuals for brands, digital campaigns, and product designs. I specialize in branding, typography, and UI design with a keen eye for minimalism and bold colors.</p>
+    </div>
+  </section>
+
+  <section class="gallery" id="portfolioGallery">
+    <!-- Portfolio cards injected by JS -->
+  </section>
 
   <footer>
-    &copy; 2025 MangaDB | Built with HTML, CSS & JS
+    &copy; 2025 Jane Doe Portfolio | All rights reserved
   </footer>
 
+  <!-- Modal for viewing project -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImage" src="" alt="Project Image">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
   <script>
-    const artists = [
+    const projects = [
       {
-        name: "Eiichiro Oda",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Eiichiro_Oda_2023.jpg/120px-Eiichiro_Oda_2023.jpg",
-        description: "Creator of One Piece, a legendary pirate adventure manga.",
-        mangas: ["One Piece", "Wanted!", "Romance Dawn"]
+        title: "Modern Branding",
+        image: "https://images.unsplash.com/photo-1605902711622-cfb43c4437e2?auto=format&fit=crop&w=800&q=80",
+        description: "Branding package designed for a startup, including logo, color palette, and typography system."
       },
       {
-        name: "Masashi Kishimoto",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Masashi_Kishimoto_2018.jpg/120px-Masashi_Kishimoto_2018.jpg",
-        description: "Famous for the Naruto series, filled with ninjas and action.",
-        mangas: ["Naruto", "Boruto (supervision)", "Karakuri"]
+        title: "App UI Design",
+        image: "https://images.unsplash.com/photo-1593697820463-20843129c168?auto=format&fit=crop&w=800&q=80",
+        description: "Mobile app interface created for a fintech app, focusing on usability and clean design."
       },
       {
-        name: "Naoko Takeuchi",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Naoko_Takeuchi_%28cropped%29.jpg/120px-Naoko_Takeuchi_%28cropped%29.jpg",
-        description: "Known for the magical girl manga Sailor Moon.",
-        mangas: ["Sailor Moon", "Codename: Sailor V", "PQ Angels"]
+        title: "Product Packaging",
+        image: "https://images.unsplash.com/photo-1586943353971-22d99a6b4f5f?auto=format&fit=crop&w=800&q=80",
+        description: "Custom packaging design for a line of organic skincare products."
       },
       {
-        name: "Kentaro Miura",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kentaro_Miura_2019.jpg/120px-Kentaro_Miura_2019.jpg",
-        description: "Dark fantasy master behind Berserk.",
-        mangas: ["Berserk", "Gigantomakhia", "Duranki"]
+        title: "Social Media Graphics",
+        image: "https://images.unsplash.com/photo-1611162617213-3b36b0db72e3?auto=format&fit=crop&w=800&q=80",
+        description: "Eye-catching visuals created for a marketing campaign across Instagram and Facebook."
+      },
+      {
+        title: "Poster Design",
+        image: "https://images.unsplash.com/photo-1603898037225-23acb6f3299f?auto=format&fit=crop&w=800&q=80",
+        description: "Poster design for a music festival blending bold typography with abstract patterns."
       }
     ];
 
-    const dashboard = document.getElementById('dashboard');
+    const gallery = document.getElementById("portfolioGallery");
 
-    artists.forEach(artist => {
-      const card = document.createElement('div');
-      card.className = 'artist-card';
+    projects.forEach((project, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.onclick = () => openModal(index);
 
       card.innerHTML = `
-        <div class="artist-header">
-          <img src="${artist.image}" alt="${artist.name}">
-          <div class="artist-info">
-            <h3>${artist.name}</h3>
-            <p>${artist.description}</p>
-          </div>
-        </div>
-        <div class="collections">
-          <h4>Collections:</h4>
-          ${artist.mangas.map(title => `<div class="manga-title">${title}</div>`).join('')}
+        <img src="${project.image}" alt="${project.title}">
+        <div class="card-body">
+          <h3>${project.title}</h3>
+          <p>${project.description.slice(0, 60)}...</p>
         </div>
       `;
-
-      dashboard.appendChild(card);
+      gallery.appendChild(card);
     });
+
+    function openModal(index) {
+      const project = projects[index];
+      document.getElementById("modalImage").src = project.image;
+      document.getElementById("modalTitle").textContent = project.title;
+      document.getElementById("modalDesc").textContent = project.description;
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    // Close modal on outside click
+    window.onclick = function(e) {
+      const modal = document.getElementById("modal");
+      if (e.target == modal) {
+        closeModal();
+      }
+    }
   </script>
+
 </body>
 </html>
